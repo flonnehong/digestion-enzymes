@@ -154,6 +154,17 @@ section.step{padding:28px 0 12px;scroll-margin-top:64px}
 
 /* activity 2 enzyme map */
 .act2{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;align-items:start}
+/* ③ 그림 크게 보기 */
+#s3 .figbox>img{cursor:zoom-in}
+.zoom-btn{display:block;width:100%;margin:6px 0 0}
+dialog.zoom{box-sizing:border-box;border:0;border-radius:16px;padding:10px;width:min(96vw,calc((100vh - 90px) * 1.016 + 20px));max-width:none;max-height:98vh;background:#fff;overflow:hidden}
+dialog.zoom::backdrop{background:rgba(0,0,0,.7)}
+dialog.zoom .view{overflow:auto;max-height:calc(98vh - 76px)}
+dialog.zoom .figbox{position:relative;width:100%;margin:0;cursor:zoom-in}
+dialog.zoom .figbox img{display:block;width:100%;height:auto}
+dialog.zoom .figbox .ch,dialog.zoom .figbox .tag{font-size:clamp(13px,2.6vmin,24px)}
+dialog.zoom .view.big .figbox{width:220%;cursor:zoom-out}
+dialog.zoom .bar-z{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--ink2)}
 .emap{width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed}
 .emap th{font-family:Jua;font-weight:400;font-size:16px;padding:6px 4px;border-radius:10px;color:#fff}
 .emap th.row{background:#7a6a5c;width:19%;font-size:15px}
@@ -412,6 +423,7 @@ footer{padding:36px 0 48px;color:var(--ink2);font-size:13px;text-align:center}
       <span class="tag" style="left:83%;top:32.5%">위</span>
       <span class="tag" style="left:80%;top:57.5%">작은창자</span>
       <p class="src" style="margin:6px 4px 0">그림 출처: 비상교육 중학교 과학 2 교과서 그림 6-2 (198쪽)<br>팩맨 모양 캐릭터가 소화효소, 사슬 모양이 영양소예요.</p>
+      <button type="button" class="btn ghost zoom-btn">🔍 그림 크게 보기</button>
     </div>
     <div class="card" style="padding:10px">
       <table class="emap" id="emap">
@@ -839,6 +851,19 @@ $$('[data-reset]').forEach(b => b.addEventListener('click', () => {
   if (k === 'quiz') { Object.keys(qState).forEach(x => delete qState[x]); store.del('quiz'); renderQuiz(); return; }
   resetAct(acts[k]);
 }));
+const fig2 = $('#s3 .figbox'), zoom = document.createElement('dialog');
+zoom.className = 'zoom';
+zoom.innerHTML = '<div class="view"></div><div class="bar-z"><span>그림을 누르면 더 크게 볼 수 있어요.</span><button type="button" class="btn">✕ 닫기</button></div>';
+const view = zoom.querySelector('.view'), big = fig2.cloneNode(true);
+big.querySelectorAll('.src, .zoom-btn').forEach(e => e.remove());
+view.appendChild(big);
+document.body.appendChild(zoom);
+const openZoom = () => { view.classList.remove('big'); zoom.showModal(); };
+fig2.querySelector('img').addEventListener('click', openZoom);
+fig2.querySelector('.zoom-btn').addEventListener('click', openZoom);
+big.addEventListener('click', () => view.classList.toggle('big'));
+zoom.querySelector('.bar-z button').addEventListener('click', () => zoom.close());
+zoom.addEventListener('click', e => { if (e.target === zoom) zoom.close(); });
 const ta = $('#myans'); ta.value = store.get('note', ''); ta.addEventListener('input', () => store.set('note', ta.value));
 })();
 </script>
