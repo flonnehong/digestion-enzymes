@@ -316,6 +316,27 @@ footer{padding:36px 0 48px;color:var(--ink2);font-size:13px;text-align:center}
   #s4 .fact{font-size:11px;line-height:1.4;padding:4px 8px}
   #s2 .board{max-width:280px;grid-template-columns:minmax(62px,1fr) minmax(0,140px) minmax(62px,1fr)}
 }
+/* ③ 소화효소 지도: 글자 크게 */
+#s3 .tray .sticker{font-size:18px}
+#s3 #emap th{font-size:21px}
+#s3 #emap th.row{font-size:18px}
+#s3 #emap th small{font-size:14px}
+#s3 #emap .cap,#s3 #emap .arrow{font-size:14.5px}
+#s3 #emap .slot{font-size:17px;min-height:38px}
+#s3 #emap .slot.filled .sticker{font-size:17px;padding:4px 8px}
+#s3 #fb2{font-size:17px}
+@media (min-width:861px){ #s3 .act2{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)} }
+@media (max-width:520px){
+  #s3 .tray .sticker{font-size:16px}
+  #s3 #emap th{font-size:15px}
+  #s3 #emap th.row{font-size:13px;padding:4px 1px}
+  #s3 #emap th small{font-size:11px}
+  #s3 #emap .cap,#s3 #emap .arrow{font-size:12px}
+  #s3 #emap td{padding:3px 1px}
+  #s3 #emap .slot{font-size:13px;padding:0}
+  #s3 #emap .slot.filled .sticker{font-size:13px !important;padding:3px 4px !important;white-space:normal;word-break:break-all;line-height:1.25}
+  #s3 #fb2{font-size:15px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="/science-class/class.css" data-sc="1">
