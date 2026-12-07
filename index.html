@@ -172,7 +172,21 @@ section.step{padding:28px 0 12px;scroll-margin-top:64px}
 .figbox .ch{position:absolute;top:2.5%;transform:translateX(-50%);font-family:Jua;font-size:13px;color:#fff;border-radius:8px;padding:0 7px;white-space:nowrap}
 
 /* activity 3 villi */
-.act3{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+#s4 .villi-card,#s4 .facts{margin-top:14px}
+/* 넓은 화면: 왼쪽 그림, 오른쪽 이야기 카드를 두어 한 장에 담는다 */
+@media (min-width:700px){
+  #s4 .villi{max-width:500px;margin:0 auto}
+  #s4>.tray{min-height:0;padding:10px}
+  #s4>.villi-card{padding:12px}
+  #s4:not(.sc-off){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:18px;grid-template-rows:repeat(5,auto) 1fr;align-content:start}
+  #s4>.step-head,#s4>.desc{grid-column:1/-1}
+  #s4>*{grid-column:1;align-self:start}
+  #s4>.facts{grid-column:2;grid-row:3/-1;gap:8px}
+  #s4 .fact{padding:8px 12px;font-size:14px;line-height:1.5}
+  #s4 .fact .e{font-size:22px}
+  #s4 .facts figure{padding:8px}
+  #s4 .facts figure img{width:110px!important}
+}
 .villi{position:relative}
 .villi .slot{position:absolute;transform:translate(-50%,-50%);width:16%;min-height:34px;font-size:12px;z-index:2;background:#fff}
 .facts{display:grid;gap:10px}
@@ -222,7 +236,7 @@ footer{padding:36px 0 48px;color:var(--ink2);font-size:13px;text-align:center}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 
 @media (max-width:860px){
-  .act2,.act3{grid-template-columns:minmax(0,1fr)}
+  .act2{grid-template-columns:minmax(0,1fr)}
   .info{position:static}
 }
 @media (max-width:520px){
@@ -264,9 +278,31 @@ footer{padding:36px 0 48px;color:var(--ink2);font-size:13px;text-align:center}
   #s2>.journey{min-height:0;margin-top:6px;padding:6px 10px;font-size:12.5px;line-height:1.45}
   #s2 .journey b{font-size:14px}
 }
+/* 휴대폰: ④ 단계를 한 장에 담는다 */
+@media (max-width:520px){
+  #s4 .step-head{margin-bottom:6px;flex-wrap:nowrap}
+  #s4 .step-head h2{font-size:14.5px;min-width:0}
+  #s4 .step-head .time,#s4>.desc,#s4 .src,#s4 .fact .e{display:none}
+  #s4 .facts figure{display:none!important}
+  #s4>.tray{gap:6px;padding:6px;min-height:0}
+  #s4 .tray-label{font-size:11.5px;margin:0}
+  #s4 .tray-label::after{content:" · 스티커를 누른 뒤 빈칸을 누르세요"}
+  #s4:has(.villi .slot:nth-of-type(1).filled):has(.villi .slot:nth-of-type(2).filled):has(.villi .slot:nth-of-type(3).filled)>.tray{display:none}
+  #s4>.villi-card{margin-top:6px;padding:6px}
+  #s4 .villi .slot{min-height:26px;font-size:11px;padding:0}
+  #s4>.facts{margin-top:6px;gap:5px}
+  #s4 .fact{padding:5px 9px;font-size:11.5px;line-height:1.45;border-radius:10px}
+  #s4 .fact small{display:block;font-size:11px}
+  #s4>.feedback{min-height:0;margin-top:6px;padding:6px 10px;font-size:12.5px;line-height:1.45}
+  #s4>.tools{margin-top:6px}
+  #s4 .tools .btn{padding:6px 12px;font-size:13px}
+}
+
 /* 키가 작은 휴대폰: 더 줄인다 */
 @media (max-width:520px) and (max-height:700px){
-  #s2>.progress,#s2 .info .fun,#s2 .legend{display:none}
+  #s2>.progress,#s2 .info .fun,#s2 .legend,#s4 .fact small,#s4 .tray-label{display:none}
+  #s4 .villi{max-width:270px;margin:0 auto}
+  #s4 .fact{font-size:11px;line-height:1.4;padding:4px 8px}
   #s2 .board{max-width:280px;grid-template-columns:minmax(62px,1fr) minmax(0,140px) minmax(62px,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -411,8 +447,7 @@ footer{padding:36px 0 48px;color:var(--ink2);font-size:13px;text-align:center}
   <div class="step-head"><span class="num">④</span><h2>스티커 활동 3 · 영양소는 어디로 흡수될까?</h2><span class="time">6분</span></div>
   <p class="desc">소화된 영양소는 <b>작은창자</b>에서 흡수돼요. 작은창자 안쪽 벽 그림에 이름 스티커 3개를 붙이고, 오른쪽 이야기 카드를 열어 보세요.</p>
   <div class="tray" id="tray3"><p class="tray-label">스티커 판</p></div>
-  <div class="act3" style="margin-top:14px">
-    <div class="card">
+    <div class="card villi-card">
       <div class="villi" id="villi">
         <img src="images/villi.jpg" alt="작은창자 안쪽 벽의 단면과 융털의 구조 그림" width="900" height="540">
         <div class="slot" data-ans="융털" style="left:8.8%;top:33.3%;width:13%"></div>
@@ -431,7 +466,6 @@ footer{padding:36px 0 48px;color:var(--ink2);font-size:13px;text-align:center}
         <figcaption class="src">전자 현미경으로 관찰한 융털 (색을 인위적으로 입힘) · 교과서 199쪽</figcaption>
       </figure>
     </div>
-  </div>
   <div class="feedback" id="fb3"><span class="ic">💡</span><span>그림 속 빈칸 3곳에 스티커를 붙여 보세요.</span></div>
   <div class="tools"><button class="btn ghost" data-reset="a3">↺ 다시 하기</button></div>
 </section>
@@ -747,7 +781,7 @@ setupAct({
     const n = acts.a3 ? acts.a3.placed.length : 0;
     $$('#facts3 .fact').forEach((f, i) => { if (i < 3) f.classList.toggle('locked', i >= n); });
   },
-  onDone() { confetti(); say(this.fb, 'ok', '🎉', '흡수 활동 완료! 오른쪽 카드에서 작은창자가 영양소를 잘 흡수하는 비밀을 확인하세요.'); },
+  onDone() { confetti(); say(this.fb, 'ok', '🎉', '흡수 활동 완료! 이야기 카드에서 작은창자가 영양소를 잘 흡수하는 비밀을 확인하세요.'); },
   onReset() { say(this.fb, '', '💡', '그림 속 빈칸 3곳에 스티커를 붙여 보세요.'); }
 });
 acts.a3.onProgress(false);
